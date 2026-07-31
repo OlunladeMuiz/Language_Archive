@@ -1,0 +1,39 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+
+<div class="detail-page">
+    <a href="{% url 'clip_list' %}" class="back-link">&larr; Back to all clips</a>
+
+    <h1>{{ clip.title }}</h1>
+    <div class="detail-meta">
+      <span class="meta-pill">{{ clip.category }}</span>
+      <span class="meta-pill meta-pill-outline">{{ clip.media_type }}</span>
+      <span class="meta-text">{{ clip.language.name }}</span>
+    {% if clip.contributor_name %}
+        <span class="meta-text">by {{ clip.contributor_name }}</span>
+    {% endif %}
+    <span class="meta-text">{{ clip.uploaded_at|date:"F j, Y" }}</span>
+</div>
+    {% if clip.media_type == 'audio' %}
+    <audio controls src="{{ clip.media_file.url }}"></audio>
+    {% elif clip.media_type == 'video' %}
+    <video controls width="480" src="{{ clip.media_file.url }}"></video>
+    {% endif %}
+
+    {% if clip.transcript %}
+    <div class="manuscript">
+      <span class="manuscript-label">Transcript</span>
+      <p class="detail-transcript">{{ clip.transcript }}</p>
+    </div>
+    {% endif %}
+
+   {% if clip.translation %}
+   <div class="translation">
+     <span class="translation-label">Translation</span>
+     <p class="detail-translation">{{ clip.translation }}</p>
+   </div>
+   {% endif %}
+</div>
+
+{% endblock %}

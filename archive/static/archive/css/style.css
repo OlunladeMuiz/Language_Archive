@@ -1,0 +1,505 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+    --indigo-900: #16233F;
+    --indigo-600: #33507D;
+    --ivory: #F6F0E4;
+    --gold: #C7A028;
+    --ink: #1A1A1A;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    padding: 2rem 2rem;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Spectral', serif;
+    color: var(--indigo-900);
+}
+
+nav {
+    background-color: var(--indigo-900);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: radial-gradient(var(--indigo-600) 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    background-position: 0 bottom;
+    background-repeat: repeat-x;
+}
+
+.nav-brand a {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--ivory);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 5rem;
+}
+
+.nav-links a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+
+/*css styling for clip_list.html */
+.clip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+
+.clip-card {
+    display: block;
+    background-color: white;
+    border: 1px solid var(--indigo-600);
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(22, 35, 63, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    position: relative;
+}
+
+.clip-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    background-image: radial-gradient(var(--ivory) 1.5px, transparent 1.5px);
+    background-size: 8px 8px;
+    background-color: var(--indigo-900);
+    border-bottom-left-radius: 6px;
+}
+
+.clip-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 6px 16px rgba(22, 35, 63, 0.15);
+    transform: translateY(-3px);
+}
+
+.clip-category {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--indigo-900);
+    background-color: var(--gold);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+}
+
+.clip-card h3 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.clip-card p {
+    font-size: 0.9rem;
+    color: var(--indigo-600);
+    text-transform: capitalize;
+}
+
+.clip-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clip-media-type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--indigo-600);
+}
+
+.filter-bar {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem 0 0.5rem;
+}
+
+.filter-bar select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2333507D' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding: 0 2.3rem;
+}
+
+.filter-bar button {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.75rem;
+    border: 1px solid var(--indigo-900);
+    border-radius: 4px;
+    background-color: var(--indigo-900);
+    color: var(--ivory);
+    cursor: pointer;
+}
+
+.filter-bar button:hover {
+    background-color: var(--indigo-600);
+}
+
+/*The end of clip_list.html css styling */
+
+
+/* css styling for clip_details.html */
+.detail-page {
+    max-width: 700px;
+    padding: 2rem 2rem 4rem;
+}
+
+.back-link {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--indigo-600);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.detail-page h1 {
+    margin-bottom: 0.25rem;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--indigo-900);
+    background-color: var(--gold);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+}
+
+.meta-pill-outline {
+    background-color: transparent;
+    color: var(--indigo-600);
+    border: 1px solid var(--indigo-600);
+}
+
+.meta-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--indigo-600);
+    text-transform: capitalize;
+}
+
+.meta-text:not(:last-child)::after {
+    content: '\00B7';
+    margin-left: 0.6rem;
+    color: var(--indigo-600);
+}
+
+.detail-page audio,
+.detail-page video {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+}
+
+.detail-page h3 {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    color: var(--indigo-900);
+    margin-bottom: 0.5rem;
+}
+
+.detail-transcript {
+    font-family: 'Spectral', serif;
+    font-size: 1.1rem;
+    color: var(--indigo-900);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.detail-translation {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.manuscript {
+    background-color: white;
+    border: 1px solid var(--indigo-600);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.manuscript-label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+
+.detail-transcript {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--indigo-900);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+.translation {
+    padding: 0 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.translation-label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--indigo-600);
+    margin-bottom: 0.4rem;
+}
+
+.detail-translation {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--indigo-600);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* css for clip_upload.html */
+.form-page {
+    max-width: 700px;
+    padding: 2rem 2rem 4rem;
+}
+
+.form-subtitle {
+    font-family: 'Work Sans', sans-serif;
+    color: var(--indigo-600);
+    margin-bottom: 2rem;
+}
+
+.form-field label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--indigo-900);
+    margin-bottom: 0.4rem;
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--indigo-600);
+    border-radius: 4px;
+    background-color: white;
+    color: var(--ink);
+}
+
+.form-field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.file-upload {
+    position: relative;
+    border: 1px dashed var(--indigo-600);
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: white;
+}
+
+.file-upload input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-upload-icon {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+}
+
+.file-upload-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--indigo-600);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-field {
+    flex: 1;
+}
+
+.submit-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    border: 1px solid var(--indigo-900);
+    border-radius: 4px;
+    background-color: var(--indigo-900);
+    color: var(--ivory);
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: var(--indigo-600);
+}
+
+.form-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2333507D' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.25rem;
+}
+
+.upload-form .form-row {
+    margin-bottom: 1.5rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus,
+a:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.form-field:has(+ .form-row) {
+    margin-bottom: 2rem;
+}
+
+.upload-form .form-row {
+    margin-bottom: 2rem;
+}
+
+.file-upload {
+    margin-bottom: 2rem;
+}
+
+/* css fro contact.html */
+.contact-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 900px;
+    padding: 2rem 2rem 4rem;
+    align-items: start;
+}
+
+.contact-intro h1 {
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.contact-intro p {
+    color: var(--indigo-600);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.contact-motif {
+    width: 100%;
+    height: 140px;
+    border-radius: 4px;
+    background-image: radial-gradient(var(--indigo-600) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-color: var(--indigo-900);
+    opacity: 0.9;
+}
+
+.contact-form-panel {
+    background-color: white;
+    border: 1px solid var(--indigo-600);
+    border-radius: 4px;
+    padding: 2rem;
+}
+
+.contact-form-panel .form-field:last-of-type {
+    margin-bottom: 1.5rem;
+}

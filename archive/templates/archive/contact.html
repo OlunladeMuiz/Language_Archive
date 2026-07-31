@@ -1,0 +1,36 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+
+<div class="contact-page">
+    <div class="contact-intro">
+        <h1>Get in Touch</h1>
+        <p>Have a correction, a language you'd like to see represented, or a clip you'd like help preparing? We'd love to hear from you.</p>
+        <div class="contact-motif"></div>
+    </div>
+
+    <div class="contact-form-panel">
+        <form method="post" class="upload-form">
+            {% csrf_token %}
+
+            <div class="form-field">
+                {{ form.name.label_tag }}
+                {{ form.name }}
+            </div>
+
+            <div class="form-field">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+            </div>
+
+            <div class="form-field">
+                {{ form.message.label_tag }}
+                {{ form.message }}
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

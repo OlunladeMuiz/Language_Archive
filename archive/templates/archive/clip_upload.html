@@ -1,0 +1,60 @@
+{% extends 'archive/base.html' %}
+
+{% block content %}
+
+<div class="form-page">
+    <h1>Upload a Clip</h1>
+    <p class="form-subtitle">Share a proverb, story, song, or pronunciation guide.</p>
+
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+        {% csrf_token %}
+
+        <div class="form-field">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                {{ form.language.label_tag }}
+                {{ form.language }}
+            </div>
+            <div class="form-field">
+                {{ form.category.label_tag }}
+                {{ form.category }}
+            </div>
+            <div class="form-field">
+                {{ form.media_type.label_tag }}
+                {{ form.media_type }}
+            </div>
+        </div>
+
+        <div class="form-field">
+            {{ form.media_file.label_tag }}
+            <div class="file-upload">
+                {{ form.media_file }}
+                <span class="file-upload-icon">&#8593;</span>
+                <span class="file-upload-text">Choose a file to upload</span>
+            </div>
+        </div>
+
+        <div class="form-field">
+            {{ form.transcript.label_tag }}
+            {{ form.transcript }}
+        </div>
+
+        <div class="form-field">
+            {{ form.translation.label_tag }}
+            {{ form.translation }}
+        </div>
+
+        <div class="form-field">
+            {{ form.contributor_name.label_tag }}
+            {{ form.contributor_name }}
+        </div>
+
+        <button type="submit" class="submit-btn">Upload Clip</button>
+    </form>
+</div>
+
+{% endblock %}
