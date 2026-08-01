@@ -70,7 +70,15 @@ nav {
     color: var(--gold);
 }
 
+@media (max-width: 600px) {
+    nav {
+        padding: 1.25rem 1rem;
+    }
 
+    .nav-links {
+        gap: 1.25rem;
+    }
+}
 /*css styling for clip_list.html */
 .clip-grid {
     display: grid;
