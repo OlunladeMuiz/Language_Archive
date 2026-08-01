@@ -11,14 +11,26 @@
 
 <body>
     <nav>
-        <div class="nav-brand">
-            <a href="{% url 'clip_list' %}">Language Archive</a>
-        </div>
-        <div class="nav-links">
-            <a href="{% url 'clip_list' %}">Home</a>
-            <a href="{% url 'clip_upload' %}">Upload</a>
-            <a href="{% url 'contact' %}">Contact</a>
-        </div>
+      <div class="nav-brand">
+        <a href="{% url 'clip_list' %}">Language Archive</a>
+      </div>
+
+      <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="icon-hamburger" width="34" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="34" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+    </button>
+      <div class="nav-links">
+        <a href="{% url 'clip_list' %}">Home</a>
+        <a href="{% url 'clip_upload' %}">Upload</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </div>
     </nav>
     <main>
         <div class="container">
@@ -31,3 +43,4 @@
 </body>
 
 </html>
+<script src="{% static 'archive/js/nav.js' %}"></script>

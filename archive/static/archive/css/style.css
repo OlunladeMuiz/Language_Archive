@@ -42,6 +42,7 @@ nav {
     background-size: 14px 14px;
     background-position: 0 bottom;
     background-repeat: repeat-x;
+    position: relative;
 }
 
 .nav-brand a {
@@ -70,25 +71,37 @@ nav {
     color: var(--gold);
 }
 
-@media (max-width: 600px) {
-    nav {
-        padding: 1.25rem 1rem;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-    }
+.icon-close {
+    display: none;
+}
 
-    .nav-links {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.6rem;
-    }
+#nav-toggle.open .icon-hamburger {
+    display: none;
+}
 
-    .filter-bar {
-        flex-direction: column; 
-        align-items: stretch;
-        padding: 1rem 0 0.5rem;
-    }
+#nav-toggle.open .icon-close {
+    display: block;
+}
+
+nav::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(26, 26, 26, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 5;
+}
+
+nav.nav-open::before {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 /*css styling for clip_list.html */
@@ -180,7 +193,7 @@ nav {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2333507D' stroke-width='2' fill='none'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
-    padding: 0 2.3rem;
+    padding: 0.6rem 2.3rem 0.6rem 0.9rem;
 }
 
 .filter-bar button {
@@ -522,4 +535,75 @@ a:focus {
 
 .contact-form-panel .form-field:last-of-type {
     margin-bottom: 1.5rem;
+}
+
+
+
+/* css styling for media queries */
+@media (max-width: 900px) {
+    .contact-page {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 1.25rem 1rem;
+        align-items: flex-start;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+   .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        gap: 0;
+        background-color: var(--indigo-900);
+        z-index: 10;
+        transition: max-height 0.3s ease, opacity 0.25s ease;
+    }
+
+    .nav-links.open {
+        max-height: 300px;
+        opacity: 1;
+    }
+
+    .nav-links a {
+        padding: 0.9rem 1.25rem;
+        width: 100%;
+        border-top: 1px solid var(--indigo-600);
+    }
+
+    .nav-links a:first-child {
+        border-top: none;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 0 0.5rem;
+    }
+
+    .container,
+    .detail-page,
+    .form-page {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .manuscript {
+        padding: 1.25rem 1.25rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
 }
