@@ -589,6 +589,10 @@ a:focus {
         border-top: none;
     }
 
+    #nav-toggle {
+        display: block;
+    }
+
     .filter-bar {
         flex-direction: column;
         align-items: stretch;
