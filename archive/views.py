@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import clip as Clip, Language
 from .forms import ClipForm, ContactForm
+from django.contrib import messages
 
 
 def clip_list(request):
@@ -34,13 +35,16 @@ def clip_detail(request, clip_id):
     clip = get_object_or_404(Clip, id=clip_id, approved=True)
     return render(request, 'archive/clip_detail.html', {'clip': clip})
 
-
+ 
 def clip_upload(request):
     if request.method == 'POST':
         form = ClipForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
+            messages.success(request, "Clip uploaded successfully!")
             return redirect('clip_list')
+        else:
+            messages.error(request, "Please fix the errors below and try again.")
     else:
         form = ClipForm()
     return render(request, 'archive/clip_upload.html', {'form': form})
@@ -51,7 +55,10 @@ def contact(request):
         form = ContactForm(request.POST)
         if form.is_valid():
             form.save()
+            messages.success(request, "Message sent — we'll be in touch.")
             return redirect('clip_list')
+        else:
+            messages.error(request, "Please fix the errors below and try again.")
     else:
         form = ContactForm()
     return render(request, 'archive/contact.html', {'form': form})

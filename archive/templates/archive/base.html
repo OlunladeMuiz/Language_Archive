@@ -32,6 +32,39 @@
         <a href="{% url 'contact' %}">Contact</a>
       </div>
     </nav>
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="message message-{{ message.tags }}">
+                {% if message.tags == 'success' %}
+                    <svg class="message-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="9"/>
+                        <path d="M6 10l2.5 2.5L14 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                {% elif message.tags == 'error' %}
+                    <svg class="message-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="9"/>
+                        <line x1="7" y1="7" x2="13" y2="13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="13" y1="7" x2="7" y2="13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                {% elif message.tags == 'warning' %}
+                    <svg class="message-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="9"/>
+                        <line x1="10" y1="6" x2="10" y2="11" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="10" cy="14" r="1" fill="white"/>
+                    </svg>
+                {% elif message.tags == 'info' %}
+                    <svg class="message-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="9"/>
+                        <line x1="10" y1="9" x2="10" y2="14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="10" cy="6" r="1" fill="white"/>
+                    </svg>
+                {% endif %}
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
     <main>
         <div class="container">
 
@@ -39,8 +72,11 @@
             {% endblock %}
         </div>
     </main>
-
+    <script src="{% static 'archive/js/nav.js' %}"></script>
+    {% block extra_scripts %}
+    {% endblock %} 
+</body>
 </body>
 
 </html>
-<script src="{% static 'archive/js/nav.js' %}"></script>
+

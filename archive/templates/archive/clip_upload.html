@@ -12,20 +12,32 @@
         <div class="form-field">
             {{ form.title.label_tag }}
             {{ form.title }}
+            {% if form.title.errors %}
+                <div class="field-error">{{ form.title.errors.0 }}</div>
+            {% endif %}
         </div>
 
         <div class="form-row">
             <div class="form-field">
                 {{ form.language.label_tag }}
                 {{ form.language }}
+                {% if form.language.errors %}
+                    <div class="field-error">{{ form.language.errors.0 }}</div>
+                {% endif %}
             </div>
             <div class="form-field">
                 {{ form.category.label_tag }}
                 {{ form.category }}
+                {% if form.category.errors %}
+                    <div class="field-error">{{ form.category.errors.0 }}</div>
+                {% endif %}
             </div>
             <div class="form-field">
                 {{ form.media_type.label_tag }}
                 {{ form.media_type }}
+                {% if form.media_type.errors %}
+                    <div class="field-error">{{ form.media_type.errors.0 }}</div>
+                {% endif %}
             </div>
         </div>
 
@@ -36,25 +48,41 @@
                 <span class="file-upload-icon">&#8593;</span>
                 <span class="file-upload-text">Choose a file to upload</span>
             </div>
+            {% if form.media_file.errors %}
+                <div class="field-error">{{ form.media_file.errors.0 }}</div>
+            {% endif %}
         </div>
 
         <div class="form-field">
             {{ form.transcript.label_tag }}
             {{ form.transcript }}
+            {% if form.transcript.errors %}
+                <div class="field-error">{{ form.transcript.errors.0 }}</div>
+            {% endif %}
         </div>
 
         <div class="form-field">
             {{ form.translation.label_tag }}
             {{ form.translation }}
+            {% if form.translation.errors %}
+                <div class="field-error">{{ form.translation.errors.0 }}</div>
+            {% endif %}
         </div>
 
         <div class="form-field">
             {{ form.contributor_name.label_tag }}
             {{ form.contributor_name }}
+            {% if form.contributor_name.errors %}
+                <div class="field-error">{{ form.contributor_name.errors.0 }}</div>
+            {% endif %}
         </div>
 
         <button type="submit" class="submit-btn">Upload Clip</button>
     </form>
 </div>
 
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'archive/js/upload.js' %}"></script>
 {% endblock %}
