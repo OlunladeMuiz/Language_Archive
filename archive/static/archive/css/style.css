@@ -565,21 +565,42 @@ a:focus {
     margin-bottom: 0;
 }
 
+.message-icon {
+    flex-shrink: 0;
+}
+
 .message-success {
     color: #1E5C2E;
+}
+
+.message-success .message-icon circle {
+    fill: #2E9E4F;
 }
 
 .message-error {
     color: #8A2626;
 }
 
+.message-error .message-icon circle {
+    fill: #C43D3D;
+}
+
 .message-warning {
     color: #8A5D0A;
+}
+
+.message-warning .message-icon circle {
+    fill: var(--gold);
 }
 
 .message-info {
     color: var(--indigo-900);
 }
+
+.message-info .message-icon circle {
+    fill: var(--indigo-600);
+}
+
 
 /* css styling for media queries */
 @media (max-width: 900px) {
